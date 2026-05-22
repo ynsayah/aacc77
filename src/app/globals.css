@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-fraunces: 'Fraunces', Georgia, serif;
+    --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  ::selection {
+    background: theme('colors.navy.600');
+    color: theme('colors.cream.DEFAULT');
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-amber-500 ring-offset-2 ring-offset-cream;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-6 md:px-10 lg:px-16;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06' /%3E%3C/svg%3E");
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  /* Bouton primaire : navy = identité institutionnelle */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-4 bg-navy-600 text-cream rounded-full font-medium tracking-tight transition-all duration-300 hover:bg-navy-700 hover:gap-3 hover:shadow-lg hover:shadow-navy-700/20;
+  }
+
+  /* Bouton secondaire : transparent avec bordure */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-7 py-4 bg-transparent border border-ink/20 text-ink rounded-full font-medium tracking-tight transition-all duration-300 hover:border-navy-600 hover:bg-navy-600 hover:text-cream hover:gap-3;
+  }
+
+  /* Bouton CTA orange : pour les actions fortes (Réserver, Trouver un centre) */
+  .btn-ember {
+    @apply inline-flex items-center gap-2 px-7 py-4 bg-amber-500 text-ink rounded-full font-medium tracking-tight transition-all duration-300 hover:bg-amber-400 hover:gap-3 hover:shadow-lg hover:shadow-amber-500/30;
+  }
+
+  /* Bouton sage (vert) : pour des accents éducatifs / sécurité */
+  .btn-sage {
+    @apply inline-flex items-center gap-2 px-7 py-4 bg-sage-500 text-cream rounded-full font-medium tracking-tight transition-all duration-300 hover:bg-sage-600 hover:gap-3 hover:shadow-lg hover:shadow-sage-700/20;
+  }
+
+  /* Bouton navy alternatif (identique au primary, alias) */
+  .btn-navy {
+    @apply inline-flex items-center gap-2 px-7 py-4 bg-navy-600 text-cream rounded-full font-medium tracking-tight transition-all duration-300 hover:bg-navy-700 hover:gap-3 hover:shadow-lg hover:shadow-navy-700/20;
+  }
+
+  /* Eyebrow : petit label en haut des sections, avec barre orange (accent du logo) */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-medium text-ink/60;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply w-6 h-px bg-amber-500;
+  }
+  .eyebrow-sage::before {
+    @apply bg-sage-500;
+  }
+  .eyebrow-navy::before {
+    @apply bg-navy-600;
+  }
+  .eyebrow-light::before {
+    @apply bg-cream/40;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .number-display {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track { background: theme('colors.cream.DEFAULT'); }
+::-webkit-scrollbar-thumb {
+  background: theme('colors.navy.300');
+  border-radius: 5px;
+  border: 2px solid theme('colors.cream.DEFAULT');
+}
+::-webkit-scrollbar-thumb:hover { background: theme('colors.navy.500'); }
